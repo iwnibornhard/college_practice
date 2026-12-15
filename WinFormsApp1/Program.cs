@@ -16,11 +16,12 @@ namespace WinFormsApp1
             ApplicationConfiguration.Initialize();
 
             string connectionString;
+            string userLogin;
             using (var loginForm = new LoginForm())
             {
                 if (loginForm.ShowDialog() != DialogResult.OK)
                     return;
-
+                userLogin = loginForm.UserLogin;
                 connectionString = loginForm.ConnectionString;
             }
 
@@ -29,14 +30,19 @@ namespace WinFormsApp1
             services.AddDbContextFactory<AppDbContext>(options =>
                 options.UseSqlServer(connectionString));
 
-            services.AddTransient<Form1>();
+            services.AddTransient<Form1>(provider =>
+        new Form1(
+            provider.GetRequiredService<IDbContextFactory<AppDbContext>>(),
+            userLogin
+        ));
 
             var serviceProvider = services.BuildServiceProvider();
 
             using (serviceProvider)
             {
-                Application.Run(
-                    serviceProvider.GetRequiredService<Form1>());
+                var form = serviceProvider.GetRequiredService<Form1>();
+
+                Application.Run(form);
             }
         }
     }

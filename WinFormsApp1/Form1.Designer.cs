@@ -35,6 +35,10 @@
             tabBrokerageAccounts = new TabPage();
             tabIssuers = new TabPage();
             dataGridView2 = new DataGridView();
+            tabSecurities = new TabPage();
+            tabTradingPlatforms = new TabPage();
+            tabQuotations = new TabPage();
+            tabDividend = new TabPage();
             tabControl1.SuspendLayout();
             tabEmployees.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -47,6 +51,10 @@
             tabControl1.Controls.Add(tabEmployees);
             tabControl1.Controls.Add(tabBrokerageAccounts);
             tabControl1.Controls.Add(tabIssuers);
+            tabControl1.Controls.Add(tabSecurities);
+            tabControl1.Controls.Add(tabTradingPlatforms);
+            tabControl1.Controls.Add(tabQuotations);
+            tabControl1.Controls.Add(tabDividend);
             tabControl1.Location = new Point(12, 12);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
@@ -83,7 +91,8 @@
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(856, 477);
             dataGridView1.TabIndex = 0;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            dataGridView1.CellMouseClick += dataGridView1_CellMouseClick;
+            dataGridView1.SelectionChanged += dataGridView1_SelectionChanged;
             // 
             // tabBrokerageAccounts
             // 
@@ -114,6 +123,46 @@
             dataGridView2.Size = new Size(559, 314);
             dataGridView2.TabIndex = 0;
             // 
+            // tabSecurities
+            // 
+            tabSecurities.Location = new Point(4, 34);
+            tabSecurities.Name = "tabSecurities";
+            tabSecurities.Padding = new Padding(3);
+            tabSecurities.Size = new Size(862, 262);
+            tabSecurities.TabIndex = 4;
+            tabSecurities.Text = "Ценные бумаги";
+            tabSecurities.UseVisualStyleBackColor = true;
+            // 
+            // tabTradingPlatforms
+            // 
+            tabTradingPlatforms.Location = new Point(4, 34);
+            tabTradingPlatforms.Name = "tabTradingPlatforms";
+            tabTradingPlatforms.Padding = new Padding(3);
+            tabTradingPlatforms.Size = new Size(862, 262);
+            tabTradingPlatforms.TabIndex = 5;
+            tabTradingPlatforms.Text = "Торговые площадки";
+            tabTradingPlatforms.UseVisualStyleBackColor = true;
+            // 
+            // tabQuotations
+            // 
+            tabQuotations.Location = new Point(4, 34);
+            tabQuotations.Name = "tabQuotations";
+            tabQuotations.Padding = new Padding(3);
+            tabQuotations.Size = new Size(862, 262);
+            tabQuotations.TabIndex = 6;
+            tabQuotations.Text = "Котировки";
+            tabQuotations.UseVisualStyleBackColor = true;
+            // 
+            // tabDividend
+            // 
+            tabDividend.Location = new Point(4, 34);
+            tabDividend.Name = "tabDividend";
+            tabDividend.Padding = new Padding(3);
+            tabDividend.Size = new Size(862, 262);
+            tabDividend.TabIndex = 7;
+            tabDividend.Text = "Дивиденды";
+            tabDividend.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -131,6 +180,8 @@
             ResumeLayout(false);
         }
 
+
+
         #endregion
 
         private TabControl tabControl1;
@@ -140,5 +191,9 @@
         private TabPage tabBrokerageAccounts;
         private TabPage tabIssuers;
         private DataGridView dataGridView2;
+        private TabPage tabSecurities;
+        private TabPage tabTradingPlatforms;
+        private TabPage tabQuotations;
+        private TabPage tabDividend;
     }
 }

@@ -47,7 +47,7 @@ namespace WinFormsApp1
                     await context.Clients.LoadAsync();
                     dataGridView1.DataSource = context.Clients.Local.ToBindingList();
                     dataGridView1.Columns["BrokerageAccounts"].Visible = false;
-                    dataGridView2.Hide();
+                    dataGridView2.Show();
 
                 }
             }
@@ -59,7 +59,7 @@ namespace WinFormsApp1
                     await context.Employees.LoadAsync();
                     dataGridView1.DataSource = context.Employees.Local.ToBindingList();
                     dataGridView1.Columns["BrokerageAccounts"].Visible = false;
-                    dataGridView2.Hide();
+                    dataGridView2.Show();
 
                 }
             }
@@ -74,8 +74,8 @@ namespace WinFormsApp1
                     dataGridView1.Columns["IdclientNavigation"].Visible = false;
                     dataGridView1.Columns["IdemployeeNavigation"].Visible = false;
                     dataGridView1.Columns["OrderTables"].Visible = false;
-                    dataGridView2.Hide();
-
+                    dataGridView2.Show();
+                    
 
                 }
             }
@@ -249,7 +249,6 @@ namespace WinFormsApp1
         }
         private async void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
-            
 
             if (tabControl1.SelectedTab == tabIssuers)
             {
@@ -268,6 +267,66 @@ namespace WinFormsApp1
                         .ToListAsync();
 
                     dataGridView2.DataSource = securities;
+                }
+            }
+
+            if (tabControl1.SelectedTab == tabClients)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Client client)
+                    return;
+                var selectedClient = (Client)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedClient == null) return;
+
+                var clientId = selectedClient.Idclient;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var accounts = await context.BrokerageAccounts
+                        .AsNoTracking()
+                        .Where(ba => ba.Idclient == clientId)
+                        .ToListAsync();
+
+                    dataGridView2.DataSource = accounts;
+                }
+            }
+
+            if (tabControl1.SelectedTab == tabEmployees)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Employee employee)
+                    return;
+                var selectedEmployee = (Employee)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedEmployee == null) return;
+
+                var employeeId = selectedEmployee.Idemployee;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var accounts = await context.BrokerageAccounts
+                        .AsNoTracking()
+                        .Where(ba => ba.Idemployee == employeeId)
+                        .ToListAsync();
+
+                    dataGridView2.DataSource = accounts;
+                }
+            }
+
+            if (tabControl1.SelectedTab == tabBrokerageAccounts)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not BrokerageAccount account)
+                    return;
+                var selectedAccount = (BrokerageAccount)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedAccount == null) return;
+
+                var employeeId = selectedAccount.Idemployee;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var accounts = await context.Employees
+                        .AsNoTracking()
+                        .Where(e => e.Idemployee == employeeId)
+                        .ToListAsync();
+
+                    dataGridView2.DataSource = accounts;
                 }
             }
         }

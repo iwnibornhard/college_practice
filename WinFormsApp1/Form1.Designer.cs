@@ -34,15 +34,17 @@
             dataGridView1 = new DataGridView();
             tabBrokerageAccounts = new TabPage();
             tabIssuers = new TabPage();
-            dataGridView2 = new DataGridView();
             tabSecurities = new TabPage();
             tabTradingPlatforms = new TabPage();
             tabQuotations = new TabPage();
             tabDividend = new TabPage();
+            dataGridView2 = new DataGridView();
+            dataGridView3 = new DataGridView();
             tabControl1.SuspendLayout();
             tabEmployees.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
@@ -114,15 +116,6 @@
             tabIssuers.Text = "Эмитенты";
             tabIssuers.UseVisualStyleBackColor = true;
             // 
-            // dataGridView2
-            // 
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(16, 455);
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.RowHeadersWidth = 62;
-            dataGridView2.Size = new Size(559, 314);
-            dataGridView2.TabIndex = 0;
-            // 
             // tabSecurities
             // 
             tabSecurities.Location = new Point(4, 34);
@@ -163,11 +156,30 @@
             tabDividend.Text = "Дивиденды";
             tabDividend.UseVisualStyleBackColor = true;
             // 
+            // dataGridView2
+            // 
+            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView2.Location = new Point(16, 455);
+            dataGridView2.Name = "dataGridView2";
+            dataGridView2.RowHeadersWidth = 62;
+            dataGridView2.Size = new Size(559, 314);
+            dataGridView2.TabIndex = 0;
+            // 
+            // dataGridView3
+            // 
+            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView3.Location = new Point(644, 455);
+            dataGridView3.Name = "dataGridView3";
+            dataGridView3.RowHeadersWidth = 62;
+            dataGridView3.Size = new Size(559, 314);
+            dataGridView3.TabIndex = 1;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1357, 837);
+            Controls.Add(dataGridView3);
             Controls.Add(dataGridView2);
             Controls.Add(tabControl1);
             Name = "Form1";
@@ -177,6 +189,7 @@
             tabEmployees.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridView3).EndInit();
             ResumeLayout(false);
         }
 
@@ -195,5 +208,6 @@
         private TabPage tabTradingPlatforms;
         private TabPage tabQuotations;
         private TabPage tabDividend;
+        private DataGridView dataGridView3;
     }
 }

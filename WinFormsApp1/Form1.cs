@@ -48,6 +48,7 @@ namespace WinFormsApp1
                     dataGridView1.DataSource = context.Clients.Local.ToBindingList();
                     dataGridView1.Columns["BrokerageAccounts"].Visible = false;
                     dataGridView2.Show();
+                    dataGridView3.Hide();
 
                 }
             }
@@ -60,6 +61,8 @@ namespace WinFormsApp1
                     dataGridView1.DataSource = context.Employees.Local.ToBindingList();
                     dataGridView1.Columns["BrokerageAccounts"].Visible = false;
                     dataGridView2.Show();
+                    dataGridView3.Hide();
+
 
                 }
             }
@@ -75,7 +78,9 @@ namespace WinFormsApp1
                     dataGridView1.Columns["IdemployeeNavigation"].Visible = false;
                     dataGridView1.Columns["OrderTables"].Visible = false;
                     dataGridView2.Show();
-                    
+                    dataGridView3.Show();
+
+
 
                 }
             }
@@ -89,10 +94,8 @@ namespace WinFormsApp1
                     dataGridView1.Columns["IssuerEconomySectors"].Visible = false;
                     dataGridView1.Columns["Securities"].Visible = false;
                     dataGridView2.Show();
+                    dataGridView3.Show();
 
-
-                    await context.Securities.LoadAsync();
-                    dataGridView2.DataSource = context.Securities.Local.ToBindingList();
 
                 }
             }
@@ -107,8 +110,8 @@ namespace WinFormsApp1
                     dataGridView1.Columns["IdissuerNavigation"].Visible = false;
                     dataGridView1.Columns["TradingPlatformSecurities"].Visible = false;
                     dataGridView1.Columns["BrokerageAccountSecurities"].Visible = false;
-
                     dataGridView2.Show();
+                    dataGridView3.Show();
 
                 }
             }
@@ -120,6 +123,8 @@ namespace WinFormsApp1
                     await context.TradingPlatforms.LoadAsync();
                     dataGridView1.DataSource = context.TradingPlatforms.Local.ToBindingList();
                     dataGridView1.Columns["TradingPlatformSecurities"].Visible = false;
+                    dataGridView2.Hide();
+                    dataGridView3.Hide();
                 }
             }
             if (tabControl1.SelectedTab == tabQuotations)
@@ -130,6 +135,8 @@ namespace WinFormsApp1
                     await context.Quotations.LoadAsync();
                     dataGridView1.DataSource = context.Quotations.Local.ToBindingList();
                     dataGridView1.Columns["IdtradingPlatformSecuritiesNavigation"].Visible = false;
+                    dataGridView2.Show();
+                    dataGridView3.Show();
                 }
             }
             if (tabControl1.SelectedTab == tabDividend)
@@ -139,6 +146,8 @@ namespace WinFormsApp1
                     await context.Dividends.LoadAsync();
                     dataGridView1.DataSource = context.Dividends.Local.ToBindingList();
                     dataGridView1.Columns["IdsecuritiesNavigation"].Visible = false;
+                    dataGridView2.Show();
+                    dataGridView3.Hide();
 
                 }
             }
@@ -173,7 +182,7 @@ namespace WinFormsApp1
         }
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            LoadData();        
+            LoadData();
         }
         private void ConfigureTabs()
         {
@@ -318,17 +327,140 @@ namespace WinFormsApp1
                 if (selectedAccount == null) return;
 
                 var employeeId = selectedAccount.Idemployee;
+                var clientId = selectedAccount.Idclient;
 
                 using (var context = _factory.CreateDbContext())
                 {
-                    var accounts = await context.Employees
+                    var employees = await context.Employees
                         .AsNoTracking()
                         .Where(e => e.Idemployee == employeeId)
                         .ToListAsync();
+                    var clients = await context.Clients
+                        .AsNoTracking()
+                        .Where(c => c.Idclient == clientId)
+                        .ToListAsync();
 
-                    dataGridView2.DataSource = accounts;
+                    dataGridView2.DataSource = employees;
+                    dataGridView3.DataSource = clients;
                 }
             }
+
+            if (tabControl1.SelectedTab == tabIssuers)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Issuer issuer)
+                    return;
+                var selectedIssuer = (Issuer)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedIssuer == null) return;
+
+                var issuerId = selectedIssuer.Idissuer;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var securities = await context.Securities
+                        .AsNoTracking()
+                        .Where(s => s.Idissuer == issuerId)
+                        .ToListAsync();
+                    dataGridView2.DataSource = securities;
+                    dataGridView2.Columns["Dividends"].Visible = false;
+                    dataGridView2.Columns["IdissuerNavigation"].Visible = false;
+                    dataGridView2.Columns["TradingPlatformSecurities"].Visible = false;
+                    dataGridView2.Columns["BrokerageAccountSecurities"].Visible = false;
+
+                    var name = selectedIssuer.Name;
+                    var sectors = await context.VwIssuerEconomySectorTies
+                        .AsNoTracking()
+                        .Where(IES => IES.Эмитент == name)
+                        .ToListAsync();
+                    dataGridView3.DataSource = sectors;
+                }
+            }
+
+            if (tabControl1.SelectedTab == tabQuotations)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Quotation quotation)
+                    return;
+                var selectedQuotation = (Quotation)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedQuotation == null) return;
+
+                var tpsId = selectedQuotation.IdtradingPlatformSecurities;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    int securityId = await context.TradingPlatformSecurities
+                        .AsNoTracking()
+                        .Where(tps => tps.IdtradingPlatformSecurities == tpsId)
+                        .Select(tps => tps.Idsecurities)
+                        .FirstAsync();
+
+                    int tpID = await context.TradingPlatformSecurities
+                        .AsNoTracking()
+                        .Where(tps => tps.IdtradingPlatformSecurities == tpsId)
+                        .Select(tps => tps.IdtradingPlatform)
+                        .FirstAsync();
+                    var tradingPlatforms = await context.TradingPlatforms
+                        .AsNoTracking()
+                        .Where(tp => tp.IdtradingPlatform == tpID)
+                        .ToListAsync();
+                    var security = await context.Securities
+                        .AsNoTracking()
+                        .Where(s => s.Idsecurities == securityId)
+                        .ToListAsync();
+                    dataGridView2.DataSource = tradingPlatforms;
+                    dataGridView3.DataSource = security;
+                    dataGridView3.Columns["Dividends"].Visible = false;
+                    dataGridView3.Columns["IdissuerNavigation"].Visible = false;
+                    dataGridView3.Columns["TradingPlatformSecurities"].Visible = false;
+                    dataGridView3.Columns["BrokerageAccountSecurities"].Visible = false;
+                }
+            }
+
+            if (tabControl1.SelectedTab == tabSecurities)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Security security)
+                    return;
+                var selectedSecurity = (Security)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedSecurity == null) return;
+
+                var securityId = selectedSecurity.Idsecurities;
+                var issuerId = selectedSecurity.Idissuer;
+
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var TPsecurities = await context.TradingPlatformSecurities
+                        .AsNoTracking()
+                        .Where(tps => tps.Idsecurities == securityId)
+                        .ToListAsync();
+                    dataGridView2.DataSource = TPsecurities;
+
+                    var issuers = await context.Issuers
+                        .AsNoTracking()
+                        .Where(i => i.Idissuer == issuerId)
+                        .ToListAsync();
+                    dataGridView3.DataSource = issuers;
+                }
+            }
+            if (tabControl1.SelectedTab == tabDividend)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Dividend dividend)
+                    return;
+                var selectedDividend = (Dividend)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedDividend == null) return;
+
+                var securityId = selectedDividend.Idsecurities;
+
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var securities = await context.Securities
+                        .AsNoTracking()
+                        .Where(s => s.Idsecurities == securityId)
+                        .ToListAsync();
+                    dataGridView2.DataSource = securities;
+
+                }
+            }
+
         }
     }
 }

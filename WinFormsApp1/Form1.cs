@@ -276,6 +276,10 @@ namespace WinFormsApp1
                         .ToListAsync();
 
                     dataGridView2.DataSource = securities;
+                    dataGridView2.Columns["Dividends"].Visible = false;
+                    dataGridView2.Columns["IdissuerNavigation"].Visible = false;
+                    dataGridView2.Columns["TradingPlatformSecurities"].Visible = false;
+                    dataGridView2.Columns["BrokerageAccountSecurities"].Visible = false;
                 }
             }
 
@@ -296,6 +300,10 @@ namespace WinFormsApp1
                         .ToListAsync();
 
                     dataGridView2.DataSource = accounts;
+                    dataGridView2.Columns["BrokerageAccountSecurities"].Visible = false;
+                    dataGridView2.Columns["IdclientNavigation"].Visible = false;
+                    dataGridView2.Columns["IdemployeeNavigation"].Visible = false;
+                    dataGridView2.Columns["OrderTables"].Visible = false;
                 }
             }
 
@@ -316,6 +324,11 @@ namespace WinFormsApp1
                         .ToListAsync();
 
                     dataGridView2.DataSource = accounts;
+                    dataGridView2.DataSource = accounts;
+                    dataGridView2.Columns["BrokerageAccountSecurities"].Visible = false;
+                    dataGridView2.Columns["IdclientNavigation"].Visible = false;
+                    dataGridView2.Columns["IdemployeeNavigation"].Visible = false;
+                    dataGridView2.Columns["OrderTables"].Visible = false;
                 }
             }
 
@@ -342,6 +355,9 @@ namespace WinFormsApp1
 
                     dataGridView2.DataSource = employees;
                     dataGridView3.DataSource = clients;
+                    dataGridView2.Columns["BrokerageAccounts"].Visible = false;
+                    dataGridView3.Columns["BrokerageAccounts"].Visible = false;
+
                 }
             }
 
@@ -432,12 +448,18 @@ namespace WinFormsApp1
                         .Where(tps => tps.Idsecurities == securityId)
                         .ToListAsync();
                     dataGridView2.DataSource = TPsecurities;
+                    dataGridView2.Columns["IdsecuritiesNavigation"].Visible = false;
+                    dataGridView2.Columns["IdtradingPlatformNavigation"].Visible = false;
+                    dataGridView2.Columns["OrderTables"].Visible = false;
+                    dataGridView2.Columns["Quotations"].Visible = false;
 
                     var issuers = await context.Issuers
                         .AsNoTracking()
                         .Where(i => i.Idissuer == issuerId)
                         .ToListAsync();
                     dataGridView3.DataSource = issuers;
+                    dataGridView3.Columns["IssuerEconomySectors"].Visible = false;
+                    dataGridView3.Columns["Securities"].Visible = false;
                 }
             }
             if (tabControl1.SelectedTab == tabDividend)
@@ -457,6 +479,10 @@ namespace WinFormsApp1
                         .Where(s => s.Idsecurities == securityId)
                         .ToListAsync();
                     dataGridView2.DataSource = securities;
+                    dataGridView3.Columns["Dividends"].Visible = false;
+                    dataGridView3.Columns["IdissuerNavigation"].Visible = false;
+                    dataGridView3.Columns["TradingPlatformSecurities"].Visible = false;
+                    dataGridView3.Columns["BrokerageAccountSecurities"].Visible = false;
 
                 }
             }

@@ -80,8 +80,6 @@ namespace WinFormsApp1
                     dataGridView2.Show();
                     dataGridView3.Show();
 
-
-
                 }
             }
             if (tabControl1.SelectedTab == tabIssuers)
@@ -226,6 +224,11 @@ namespace WinFormsApp1
             tabControl1.TabPages.Remove(tabTradingPlatforms);
             tabControl1.TabPages.Remove(tabOrder);
             tabControl1.TabPages.Remove(tabDeal);
+            button1.Hide();
+            button2.Hide();
+            buttonAdd.Hide();
+            buttonUpdate.Hide();
+            buttonDelete.Hide();
 
             //зашел под логином администратора - имеет доступ к:
             /* - брокерским счетам
@@ -236,6 +239,8 @@ namespace WinFormsApp1
              * - дивиденды
              * - биржам
              * - ценным бумагам
+             * 
+             * Может редактировать клиентов, брокеров, счета
              */
             if (_userLogin == "AdminLogin")
             {
@@ -258,6 +263,8 @@ namespace WinFormsApp1
              * - сделкам
              * - ценным бумагам
              * - дивидендам
+             * 
+             * Может редактировать брокерские счета, ордеры, сделки.
              */
             else if (_userLogin == "BrokerLogin")
             {
@@ -278,6 +285,8 @@ namespace WinFormsApp1
              * - котировкам
              * - дивидендам
              * - биржам
+             * 
+             * Может редактировать эмитенты, ценные бумаги, биржи, котировки, дивиденды
              */
             else if (_userLogin == "AnalystLogin")
             {
@@ -289,16 +298,28 @@ namespace WinFormsApp1
 
             }
         }
+
         private async void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
 
             if (tabControl1.SelectedTab == tabIssuers)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Issuer issuer)
                     return;
                 var selectedIssuer = (Issuer)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedIssuer == null) return;
 
+                if (_userLogin == "AnalystLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
                 var issuerId = selectedIssuer.Idissuer;
 
                 using (var context = _factory.CreateDbContext())
@@ -318,11 +339,33 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabClients)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Client client)
                     return;
                 var selectedClient = (Client)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedClient == null) return;
 
+                if (_userLogin == "AdminLogin")
+                {
+                    button1.Show();
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                    if (selectedClient.Status == "Заблокирован")
+                    {
+                        button1.Text = "Разблокировать";
+                        button1.BackColor = Color.DarkSeaGreen;
+                    }
+                    else
+                    {
+                        button1.Text = "Заблокировать";
+                        button1.BackColor = Color.IndianRed;
+                    }
+                }
                 var clientId = selectedClient.Idclient;
 
                 using (var context = _factory.CreateDbContext())
@@ -342,10 +385,22 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabEmployees)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Employee employee)
                     return;
                 var selectedEmployee = (Employee)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedEmployee == null) return;
+
+                if (_userLogin == "AdminLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
 
                 var employeeId = selectedEmployee.Idemployee;
 
@@ -367,11 +422,36 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabBrokerageAccounts)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not BrokerageAccount account)
                     return;
                 var selectedAccount = (BrokerageAccount)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedAccount == null) return;
+                if (_userLogin == "AdminLogin" || _userLogin == "BrokerLogin")
+                {
+                    button1.Show();
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                    if (selectedAccount.Status == "Неактивен" || selectedAccount.Status == "Заблокирован")
+                    {
+                        button1.Text = "Активировать";
+                        button1.BackColor = Color.DarkSeaGreen;
+                    }
+                    else if (selectedAccount.Status == "Активен")
+                    {
+                        button1.Text = "Деактивировать";
+                        button1.BackColor = Color.IndianRed;
+                    }
+                    button2.Show();
+                    button2.Text = "Заблокировать";
+                    button2.BackColor = Color.IndianRed;
 
+                }
                 var employeeId = selectedAccount.Idemployee;
                 var clientId = selectedAccount.Idclient;
 
@@ -396,10 +476,22 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabIssuers)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Issuer issuer)
                     return;
                 var selectedIssuer = (Issuer)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedIssuer == null) return;
+
+                if (_userLogin == "AnalystLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
 
                 var issuerId = selectedIssuer.Idissuer;
 
@@ -426,10 +518,22 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabQuotations)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Quotation quotation)
                     return;
                 var selectedQuotation = (Quotation)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedQuotation == null) return;
+
+                if (_userLogin == "AnalystLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
 
                 var tpsId = selectedQuotation.IdtradingPlatformSecurities;
 
@@ -465,6 +569,11 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabSecurities)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Security security)
                     return;
                 var selectedSecurity = (Security)dataGridView1.CurrentRow.DataBoundItem;
@@ -473,6 +582,12 @@ namespace WinFormsApp1
                 var securityId = selectedSecurity.Idsecurities;
                 var issuerId = selectedSecurity.Idissuer;
 
+                if (_userLogin == "AnalystLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
 
                 using (var context = _factory.CreateDbContext())
                 {
@@ -497,10 +612,22 @@ namespace WinFormsApp1
             }
             if (tabControl1.SelectedTab == tabDividend)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Dividend dividend)
                     return;
                 var selectedDividend = (Dividend)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedDividend == null) return;
+
+                if (_userLogin == "AnalystLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
 
                 var securityId = selectedDividend.Idsecurities;
 
@@ -521,15 +648,27 @@ namespace WinFormsApp1
             }
             if (tabControl1.SelectedTab == tabOrder)
             {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
                 if (dataGridView1.CurrentRow?.DataBoundItem is not OrderTable order)
                     return;
                 var selectedOrder = (OrderTable)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedOrder == null) return;
 
+                if (_userLogin == "BrokerLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
+
                 var orderId = selectedOrder.Idorder;
                 var brokerageId = selectedOrder.IdbrokerageAccount;
                 var tpsId = selectedOrder.IdtradingPlatformSecurities;
-                
+
                 using (var context = _factory.CreateDbContext())
                 {
                     var deals = await context.Deals
@@ -562,8 +701,103 @@ namespace WinFormsApp1
 
                 }
             }
+            if (tabControl1.SelectedTab == tabDeal)
+            {
+                button1.Hide();
+                button2.Hide();
+                buttonAdd.Hide();
+                buttonUpdate.Hide();
+                buttonDelete.Hide();
+                if (_userLogin == "BrokerLogin")
+                {
+                    buttonAdd.Show();
+                    buttonUpdate.Show();
+                    buttonDelete.Show();
+                }
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Deal deal)
+                    return;
+                var selectedDeal = (Deal)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedDeal == null) return;
+
+                
+            }
+        }
+    
 
 
+
+        private async void button1_Click(object sender, EventArgs e)
+        {
+            if (button1.Text == "Заблокировать")
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Client client)
+                    return;
+                var selectedClient = (Client)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedClient == null) return;
+                using (var context = _factory.CreateDbContext())
+                {
+                    var clientChange = await context.Clients.FindAsync(selectedClient.Idclient);
+                    clientChange.Status = "Заблокирован";
+                    await context.SaveChangesAsync();
+                }
+            }
+            else if (button1.Text == "Разблокировать")
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Client client)
+                    return;
+                var selectedClient = (Client)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedClient == null) return;
+                using (var context = _factory.CreateDbContext())
+                {
+                    var clientChange = await context.Clients.FindAsync(selectedClient.Idclient);
+                    clientChange.Status = "Неактивен";
+                    await context.SaveChangesAsync();
+                }
+            }
+            else if (button1.Text == "Активировать")
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not BrokerageAccount account)
+                    return;
+                var selectedAccount = (BrokerageAccount)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedAccount == null) return;
+                using (var context = _factory.CreateDbContext())
+                {
+                    var accChange = await context.BrokerageAccounts.FindAsync(selectedAccount.IdbrokerageAccount);
+                    accChange.Status = "Активен";
+                    await context.SaveChangesAsync();
+                }
+            }
+            else if (button1.Text == "Деактивировать")
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not BrokerageAccount account)
+                    return;
+                var selectedAccount = (BrokerageAccount)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedAccount == null) return;
+                using (var context = _factory.CreateDbContext())
+                {
+                    var accChange = await context.BrokerageAccounts.FindAsync(selectedAccount.IdbrokerageAccount);
+                    accChange.Status = "Неактивен";
+                    await context.SaveChangesAsync();
+                }
+
+            }
+        }
+
+        private async void button2_Click(object sender, EventArgs e)
+        {
+            if (button2.Text == "Заблокировать")
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not BrokerageAccount account)
+                    return;
+                var selectedAccount = (BrokerageAccount)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedAccount == null) return;
+                using (var context = _factory.CreateDbContext())
+                {
+                    var accChange = await context.BrokerageAccounts.FindAsync(selectedAccount.IdbrokerageAccount);
+                    accChange.Status = "Заблокирован";
+                    await context.SaveChangesAsync();
+                }
+            }
         }
     }
 }

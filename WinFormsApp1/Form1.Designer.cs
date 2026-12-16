@@ -38,10 +38,15 @@
             tabTradingPlatforms = new TabPage();
             tabQuotations = new TabPage();
             tabDividend = new TabPage();
-            dataGridView2 = new DataGridView();
-            dataGridView3 = new DataGridView();
             tabOrder = new TabPage();
             tabDeal = new TabPage();
+            dataGridView2 = new DataGridView();
+            dataGridView3 = new DataGridView();
+            button1 = new Button();
+            button2 = new Button();
+            buttonAdd = new Button();
+            buttonUpdate = new Button();
+            buttonDelete = new Button();
             tabControl1.SuspendLayout();
             tabEmployees.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -160,28 +165,6 @@
             tabDividend.Text = "Дивиденды";
             tabDividend.UseVisualStyleBackColor = true;
             // 
-            // dataGridView2
-            // 
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(16, 455);
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.RowHeadersWidth = 62;
-            dataGridView2.Size = new Size(559, 314);
-            dataGridView2.TabIndex = 0;
-            // 
-            // dataGridView3
-            // 
-            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView3.Location = new Point(644, 455);
-            // dataGridView3
-            // 
-            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView3.Location = new Point(644, 455);
-            dataGridView3.Name = "dataGridView3";
-            dataGridView3.RowHeadersWidth = 62;
-            dataGridView3.Size = new Size(559, 314);
-            dataGridView3.TabIndex = 1;
-            // 
             // tabOrder
             // 
             tabOrder.Location = new Point(4, 34);
@@ -202,7 +185,81 @@
             tabDeal.Text = "Сделки";
             tabDeal.UseVisualStyleBackColor = true;
             // 
+            // dataGridView2
+            // 
+            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView2.Location = new Point(16, 455);
+            dataGridView2.Name = "dataGridView2";
+            dataGridView2.RowHeadersWidth = 62;
+            dataGridView2.Size = new Size(559, 314);
+            dataGridView2.TabIndex = 0;
+            // 
+            // dataGridView3
+            // 
+            dataGridView3.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView3.Location = new Point(644, 455);
+            dataGridView3.Name = "dataGridView3";
+            dataGridView3.RowHeadersWidth = 62;
+            dataGridView3.Size = new Size(559, 314);
+            dataGridView3.TabIndex = 1;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.DarkSeaGreen;
+            button1.Location = new Point(16, 362);
+            button1.Name = "button1";
+            button1.Size = new Size(160, 36);
+            button1.TabIndex = 2;
+            button1.Text = "Заблокировать ";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.DarkSeaGreen;
+            button2.Location = new Point(202, 362);
+            button2.Name = "button2";
+            button2.Size = new Size(160, 36);
+            button2.TabIndex = 3;
+            button2.Text = "Заблокировать ";
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
+            // 
+            // buttonAdd
+            // 
+            buttonAdd.Location = new Point(782, 364);
+            buttonAdd.Name = "buttonAdd";
+            buttonAdd.Size = new Size(122, 34);
+            buttonAdd.TabIndex = 4;
+            buttonAdd.Text = "Добавить";
+            buttonAdd.UseVisualStyleBackColor = true;
+            // 
+            // buttonUpdate
+            // 
+            buttonUpdate.Location = new Point(939, 364);
+            buttonUpdate.Name = "buttonUpdate";
+            buttonUpdate.Size = new Size(122, 34);
+            buttonUpdate.TabIndex = 5;
+            buttonUpdate.Text = "Изменить";
+            buttonUpdate.UseVisualStyleBackColor = true;
+            // 
+            // buttonDelete
+            // 
+            buttonDelete.Location = new Point(1101, 364);
+            buttonDelete.Name = "buttonDelete";
+            buttonDelete.Size = new Size(122, 34);
+            buttonDelete.TabIndex = 6;
+            buttonDelete.Text = "Удалить";
+            buttonDelete.UseVisualStyleBackColor = true;
+            // 
+            // Form1
+            // 
             ClientSize = new Size(1357, 837);
+            Controls.Add(buttonDelete);
+            Controls.Add(buttonUpdate);
+            Controls.Add(buttonAdd);
+            Controls.Add(button2);
+            Controls.Add(button1);
             Controls.Add(dataGridView3);
             Controls.Add(dataGridView2);
             Controls.Add(tabControl1);
@@ -235,5 +292,10 @@
         private DataGridView dataGridView3;
         private TabPage tabOrder;
         private TabPage tabDeal;
+        private Button button1;
+        private Button button2;
+        private Button buttonAdd;
+        private Button buttonUpdate;
+        private Button buttonDelete;
     }
 }

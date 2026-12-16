@@ -8,7 +8,7 @@ namespace WinFormsApp1
     public partial class LoginForm : Form
     {
         public string ConnectionString { get; private set; }
-
+        public string UserLogin { get; private set; }
         private int attempts = 3;
 
         public LoginForm()
@@ -53,7 +53,7 @@ namespace WinFormsApp1
                 {
                     await connection.OpenAsync();
                 }
-
+                UserLogin = login;
                 ConnectionString = builder.ConnectionString;
                 DialogResult = DialogResult.OK;
                 Close();

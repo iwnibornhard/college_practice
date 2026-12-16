@@ -120,6 +120,18 @@ namespace WinFormsApp1
                 using (var context = _factory.CreateDbContext())
                 {
 
+                    await context.TradingPlatforms.LoadAsync();
+                    dataGridView1.DataSource = context.TradingPlatforms.Local.ToBindingList();
+                    dataGridView1.Columns["TradingPlatformSecurities"].Visible = false;
+                    dataGridView2.Hide();
+                    dataGridView3.Hide();
+                }
+            }
+            if (tabControl1.SelectedTab == tabQuotations)
+            {
+                using (var context = _factory.CreateDbContext())
+                {
+
                     await context.Quotations.LoadAsync();
                     dataGridView1.DataSource = context.Quotations.Local.ToBindingList();
                     dataGridView1.Columns["IdtradingPlatformSecuritiesNavigation"].Visible = false;
@@ -175,6 +187,9 @@ namespace WinFormsApp1
 
             if (tabControl1.SelectedTab == tabIssuers)
             {
+                if (e.RowIndex < 0) return;
+
+                var selectedIssuer = (Issuer)dataGridView1.Rows[e.RowIndex].DataBoundItem;
                 var issuerId = selectedIssuer.Idissuer;
 
                 using (var context = _factory.CreateDbContext())
@@ -209,6 +224,8 @@ namespace WinFormsApp1
             tabControl1.TabPages.Remove(tabIssuers);
             tabControl1.TabPages.Remove(tabDividend);
             tabControl1.TabPages.Remove(tabTradingPlatforms);
+            tabControl1.TabPages.Remove(tabOrder);
+            tabControl1.TabPages.Remove(tabDeal);
 
             //зашел под логином администратора - имеет доступ к:
             /* - брокерским счетам
@@ -230,30 +247,8 @@ namespace WinFormsApp1
                 tabControl1.TabPages.Add(tabTradingPlatforms);
                 tabControl1.TabPages.Add(tabIssuers);
                 tabControl1.TabPages.Add(tabSecurities);
-                }
 
-            }
-        }
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            LoadData();
-        }
-        private void ConfigureTabs()
-        {
-            // Remove all role-specific tabs first
-            tabControl1.TabPages.Remove(tabClients);
-            tabControl1.TabPages.Remove(tabBrokerageAccounts);
-            tabControl1.TabPages.Remove(tabEmployees);
-            tabControl1.TabPages.Remove(tabQuotations);
-            tabControl1.TabPages.Remove(tabSecurities);
-            tabControl1.TabPages.Remove(tabIssuers);
-            tabControl1.TabPages.Remove(tabDividend);
-            tabControl1.TabPages.Remove(tabTradingPlatforms);
-            tabControl1.TabPages.Remove(tabOrder);
-            tabControl1.TabPages.Remove(tabDeal);
-                tabControl1.TabPages.Add(tabSecurities);
 
-            }
             }
             //зашел под логином брокера - имеет доступ к:
             /* - брокерские счёта
@@ -274,6 +269,43 @@ namespace WinFormsApp1
                 tabControl1.TabPages.Add(tabSecurities);
                 tabControl1.TabPages.Add(tabOrder);
                 tabControl1.TabPages.Add(tabDeal);
+
+            }
+            //зашел под логином аналитика - имеет доступ к:
+            /* - ценным бумагам
+             * - эконом. секторам
+             * - эмитентам
+             * - котировкам
+             * - дивидендам
+             * - биржам
+             */
+            else if (_userLogin == "AnalystLogin")
+            {
+                tabControl1.TabPages.Add(tabQuotations);
+                tabControl1.TabPages.Add(tabDividend);
+                tabControl1.TabPages.Add(tabTradingPlatforms);
+                tabControl1.TabPages.Add(tabIssuers);
+                tabControl1.TabPages.Add(tabSecurities);
+
+            }
+        }
+        private async void dataGridView1_SelectionChanged(object sender, EventArgs e)
+        {
+
+            if (tabControl1.SelectedTab == tabIssuers)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Issuer issuer)
+                    return;
+                var selectedIssuer = (Issuer)dataGridView1.CurrentRow.DataBoundItem;
+                if (selectedIssuer == null) return;
+
+                var issuerId = selectedIssuer.Idissuer;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    var securities = await context.Securities
+                        .AsNoTracking()
+                        .Where(s => s.Idissuer == issuerId)
                         .ToListAsync();
 
                     dataGridView2.DataSource = securities;

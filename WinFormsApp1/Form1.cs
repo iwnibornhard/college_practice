@@ -529,7 +529,7 @@ namespace WinFormsApp1
                 var orderId = selectedOrder.Idorder;
                 var brokerageId = selectedOrder.IdbrokerageAccount;
                 var tpsId = selectedOrder.IdtradingPlatformSecurities;
-
+                
                 using (var context = _factory.CreateDbContext())
                 {
                     var deals = await context.Deals

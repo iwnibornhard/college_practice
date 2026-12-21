@@ -314,12 +314,7 @@ namespace WinFormsApp1
                 var selectedIssuer = (Issuer)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedIssuer == null) return;
 
-                if (_userLogin == "AnalystLogin")
-                {
-                    buttonAdd.Show();
-                    buttonUpdate.Show();
-                    buttonDelete.Show();
-                }
+
                 var issuerId = selectedIssuer.Idissuer;
 
                 using (var context = _factory.CreateDbContext())
@@ -434,9 +429,6 @@ namespace WinFormsApp1
                 if (_userLogin == "AdminLogin" || _userLogin == "BrokerLogin")
                 {
                     button1.Show();
-                    buttonAdd.Show();
-                    buttonUpdate.Show();
-                    buttonDelete.Show();
                     if (selectedAccount.Status == "Неактивен" || selectedAccount.Status == "Заблокирован")
                     {
                         button1.Text = "Активировать";
@@ -486,12 +478,6 @@ namespace WinFormsApp1
                 var selectedIssuer = (Issuer)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedIssuer == null) return;
 
-                if (_userLogin == "AnalystLogin")
-                {
-                    buttonAdd.Show();
-                    buttonUpdate.Show();
-                    buttonDelete.Show();
-                }
 
                 var issuerId = selectedIssuer.Idissuer;
 
@@ -582,12 +568,6 @@ namespace WinFormsApp1
                 var securityId = selectedSecurity.Idsecurities;
                 var issuerId = selectedSecurity.Idissuer;
 
-                if (_userLogin == "AnalystLogin")
-                {
-                    buttonAdd.Show();
-                    buttonUpdate.Show();
-                    buttonDelete.Show();
-                }
 
                 using (var context = _factory.CreateDbContext())
                 {
@@ -622,12 +602,6 @@ namespace WinFormsApp1
                 var selectedDividend = (Dividend)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedDividend == null) return;
 
-                if (_userLogin == "AnalystLogin")
-                {
-                    buttonAdd.Show();
-                    buttonUpdate.Show();
-                    buttonDelete.Show();
-                }
 
                 var securityId = selectedDividend.Idsecurities;
 
@@ -661,7 +635,6 @@ namespace WinFormsApp1
                 if (_userLogin == "BrokerLogin")
                 {
                     buttonAdd.Show();
-                    buttonUpdate.Show();
                     buttonDelete.Show();
                 }
 
@@ -711,7 +684,6 @@ namespace WinFormsApp1
                 if (_userLogin == "BrokerLogin")
                 {
                     buttonAdd.Show();
-                    buttonUpdate.Show();
                     buttonDelete.Show();
                 }
                 if (dataGridView1.CurrentRow?.DataBoundItem is not Deal deal)
@@ -719,10 +691,10 @@ namespace WinFormsApp1
                 var selectedDeal = (Deal)dataGridView1.CurrentRow.DataBoundItem;
                 if (selectedDeal == null) return;
 
-                
+
             }
         }
-    
+
 
 
 
@@ -765,6 +737,9 @@ namespace WinFormsApp1
                     var accChange = await context.BrokerageAccounts.FindAsync(selectedAccount.IdbrokerageAccount);
                     accChange.Status = "Активен";
                     await context.SaveChangesAsync();
+                    dataGridView1.DataSource = await context.Employees
+                       .AsNoTracking()
+                       .ToListAsync();
                 }
             }
             else if (button1.Text == "Деактивировать")
@@ -778,6 +753,9 @@ namespace WinFormsApp1
                     var accChange = await context.BrokerageAccounts.FindAsync(selectedAccount.IdbrokerageAccount);
                     accChange.Status = "Неактивен";
                     await context.SaveChangesAsync();
+                    dataGridView1.DataSource = await context.Employees
+                       .AsNoTracking()
+                       .ToListAsync();
                 }
 
             }
@@ -796,6 +774,260 @@ namespace WinFormsApp1
                     var accChange = await context.BrokerageAccounts.FindAsync(selectedAccount.IdbrokerageAccount);
                     accChange.Status = "Заблокирован";
                     await context.SaveChangesAsync();
+                    dataGridView1.DataSource = await context.Employees
+                       .AsNoTracking()
+                       .ToListAsync();
+                }
+            }
+        }
+
+        private async void buttonAdd_Click(object sender, EventArgs e)
+        {
+            if (_userLogin == "AdminLogin" && tabControl1.SelectedTab == tabClients)
+            {
+                using (var form = new ClientForm(_factory))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.Clients
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                    ;
+                }
+            }
+            if (tabControl1.SelectedTab == tabEmployees)
+            {
+                using (var form = new FormEmployeecs(_factory))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.Employees
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                    ;
+                }
+            }
+            if (tabControl1.SelectedTab == tabQuotations)
+            {
+                using (var form = new QuotationForm(_factory))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.Quotations
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                }
+            }
+            if (tabControl1.SelectedTab == tabOrder)
+            {
+                using (var form = new OrderForm(_factory))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.OrderTables
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                }
+            }
+            if (tabControl1.SelectedTab == tabDeal)
+            {
+                using (var form = new DealForm(_factory))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.Deals
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                }
+            }
+        }
+
+        private async void buttonUpdate_Click(object sender, EventArgs e)
+        {
+            if (_userLogin == "AdminLogin" && tabControl1.SelectedTab == tabClients)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Client client)
+                    return;
+
+                using (var form = new ClientForm(_factory, client))
+
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.Clients
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                }
+            }
+
+
+            if (_userLogin == "AdminLogin" && tabControl1.SelectedTab == tabEmployees)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Employee employee)
+                    return;
+
+                using (var form = new FormEmployeecs(_factory, employee))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                        using (var context = _factory.CreateDbContext())
+                        {
+                            dataGridView1.DataSource = await context.Employees
+                                .AsNoTracking()
+                                .ToListAsync();
+                        }
+                }
+            }
+            if (_userLogin == "AnalystLogin" && tabControl1.SelectedTab == tabQuotations)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Quotation quotation)
+                    return;
+
+                using (var form = new QuotationForm(_factory, quotation))
+                {
+                    if (form.ShowDialog() == DialogResult.OK)
+                    using (var context = _factory.CreateDbContext())
+                    {
+                        dataGridView1.DataSource = await context.Quotations
+                            .AsNoTracking()
+                            .ToListAsync();
+                    }
+                }
+            }
+
+
+        }
+
+        private async void buttonDelete_Click(object sender, EventArgs e)
+        {
+            if (_userLogin == "AdminLogin" && tabControl1.SelectedTab == tabClients)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Client client)
+                    return;
+
+                var result = MessageBox.Show(
+                    $"Вы действительно хотите удалить клиента {client.Idclient}?",
+                    "Подтверждение удаления",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    context.Clients.Remove(client);
+                    await context.SaveChangesAsync();
+
+                    dataGridView1.DataSource = await context.Clients
+                        .AsNoTracking()
+                        .ToListAsync();
+                }
+            }
+            else if (_userLogin == "AdminLogin" && tabControl1.SelectedTab == tabEmployees)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Employee employee)
+                    return;
+
+                var result = MessageBox.Show(
+                    $"Удалить сотрудника {employee.SurName} {employee.FirstName}?",
+                    "Подтверждение удаления",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    context.Employees.Remove(employee);
+                    await context.SaveChangesAsync();
+
+                    dataGridView1.DataSource = await context.Employees
+                        .AsNoTracking()
+                        .ToListAsync();
+                   
+                }
+            }
+            else if (_userLogin == "AnalystLogin" && tabControl1.SelectedTab == tabQuotations)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Quotation quotation)
+                    return;
+
+                var result = MessageBox.Show(
+                    $"Удалить котировку №{quotation.Idquotation}?",
+                    "Подтверждение удаления",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    context.Quotations.Remove(quotation);
+                    await context.SaveChangesAsync();
+                    dataGridView1.DataSource = await context.Quotations
+                       .AsNoTracking()
+                       .ToListAsync();
+                }
+            }
+            else if (_userLogin == "BrokerLogin" && tabControl1.SelectedTab == tabOrder)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not OrderTable order)
+                    return;
+
+                var result = MessageBox.Show(
+                    $"Удалить ордер №{order.Idorder}?",
+                    "Подтверждение удаления",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    context.OrderTables.Remove(order);
+                    await context.SaveChangesAsync();
+                    dataGridView1.DataSource = await context.OrderTables
+                       .AsNoTracking()
+                       .ToListAsync();
+                }
+            }
+            else if (_userLogin == "BrokerLogin" && tabControl1.SelectedTab == tabDeal)
+            {
+                if (dataGridView1.CurrentRow?.DataBoundItem is not Deal deal)
+                    return;
+
+                var result = MessageBox.Show(
+                    $"Удалить сделку №{deal.Iddeal}?",
+                    "Подтверждение удаления",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                using (var context = _factory.CreateDbContext())
+                {
+                    context.Deals.Remove(deal);
+                    await context.SaveChangesAsync();
+                    dataGridView1.DataSource = await context.OrderTables
+                       .AsNoTracking()
+                       .ToListAsync();
                 }
             }
         }

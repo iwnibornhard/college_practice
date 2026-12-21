@@ -23,6 +23,8 @@ public partial class OrderTable
 
     public string Status { get; set; } = null!;
 
+    public decimal? ReservedFunds { get; set; }
+
     public virtual ICollection<Deal> Deals { get; set; } = new List<Deal>();
 
     public virtual BrokerageAccount IdbrokerageAccountNavigation { get; set; } = null!;

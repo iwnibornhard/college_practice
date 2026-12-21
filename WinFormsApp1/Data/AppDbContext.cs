@@ -7,10 +7,6 @@ namespace WinFormsApp1.Data;
 
 public partial class AppDbContext : DbContext
 {
-    public AppDbContext()
-    {
-    }
-
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
@@ -300,6 +296,7 @@ public partial class AppDbContext : DbContext
                 .HasColumnType("datetime");
             entity.Property(e => e.OperationType).HasMaxLength(10);
             entity.Property(e => e.OrderType).HasMaxLength(10);
+            entity.Property(e => e.ReservedFunds).HasColumnType("numeric(15, 4)");
             entity.Property(e => e.Status)
                 .HasMaxLength(25)
                 .HasDefaultValue("Активен");
